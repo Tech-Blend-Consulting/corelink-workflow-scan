@@ -1,17 +1,17 @@
-# DEMO ONLY: a deliberately unsafe workflow for the scanner to catch.
-# Every job is disabled with if: false, so nothing here ever runs.
+# The same workflow, fixed: pull_request, least privilege, env indirection, pinned action.
 name: PR preview
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize]
-permissions: write-all
+permissions:
+  contents: read
 jobs:
   preview:
     if: ${{ false }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-      - run: echo "Building preview for ${{ github.event.pull_request.title }}"
-      - uses: some-org/deploy-preview@v2
+      - env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: echo "Building preview for $PR_TITLE"
+      - uses: some-org/deploy-preview@0123456789abcdef0123456789abcdef01234567 # v2.0.0
