@@ -3,8 +3,8 @@ description: 'Flags risky GitHub Actions settings: write-all tokens, pull_reques
 author: 'Tech Blend Consulting'
 
 branding:
-  icon: 'shield'
-  color: 'blue'
+  icon: 'git-pull-request'
+  color: 'orange'
 
 inputs:
   fail-on:
