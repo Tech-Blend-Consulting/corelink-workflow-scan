@@ -1,0 +1,7 @@
+- id: corelink-workflow-scan
+  name: CoreLink workflow scan
+  description: Block commits that add risky GitHub Actions workflow settings.
+  entry: workflow_scan.py
+  language: script
+  files: '^\.github/workflows/.*\.ya?ml$'
+  stages: [pre-commit]

@@ -1,0 +1,43 @@
+name: 'CoreLink workflow scan'
+description: 'Flags risky GitHub Actions settings: write-all tokens, pull_request_target misuse, script injection, unpinned actions.'
+author: 'Tech Blend Consulting'
+
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  fail-on:
+    description: 'Lowest severity that fails the check: critical, high, medium or none.'
+    required: false
+    default: 'high'
+  sarif-file:
+    description: 'If set, also write findings as SARIF to this path (for upload to code scanning).'
+    required: false
+    default: ''
+
+outputs:
+  files:
+    description: 'Number of workflow files checked.'
+    value: ${{ steps.scan.outputs.files }}
+  findings:
+    description: 'Number of issues found.'
+    value: ${{ steps.scan.outputs.findings }}
+  failing:
+    description: 'Number of issues at or above fail-on.'
+    value: ${{ steps.scan.outputs.failing }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Scan workflows for risky settings
+      id: scan
+      shell: bash
+      env:
+        CL_FAIL_ON: ${{ inputs.fail-on }}
+        CL_SARIF: ${{ inputs.sarif-file }}
+      run: |
+        set -euo pipefail
+        args=(--github --fail-on "$CL_FAIL_ON")
+        if [ -n "$CL_SARIF" ]; then args+=(--sarif "$CL_SARIF"); fi
+        python3 "$GITHUB_ACTION_PATH/workflow_scan.py" "${args[@]}"
