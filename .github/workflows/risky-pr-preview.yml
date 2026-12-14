@@ -1,0 +1,17 @@
+# The same workflow, fixed: pull_request, least privilege, env indirection, pinned action.
+name: PR preview
+on:
+  pull_request:
+    types: [opened, synchronize]
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: echo "Building preview for $PR_TITLE"
+      - uses: some-org/deploy-preview@0123456789abcdef0123456789abcdef01234567 # v2.0.0
