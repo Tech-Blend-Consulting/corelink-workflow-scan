@@ -1,5 +1,10 @@
 # CoreLink workflow scan
 
+[![Marketplace](https://img.shields.io/badge/Marketplace-CoreLink%20workflow%20scan-blue?logo=github)](https://github.com/marketplace/actions/corelink-workflow-scan)
+[![Release](https://img.shields.io/github/v/release/Tech-Blend-Consulting/corelink-workflow-scan)](https://github.com/Tech-Blend-Consulting/corelink-workflow-scan/releases)
+[![Stars](https://img.shields.io/github/stars/Tech-Blend-Consulting/corelink-workflow-scan?style=social)](https://github.com/Tech-Blend-Consulting/corelink-workflow-scan/stargazers)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 Flags the GitHub Actions settings that turn a workflow into a way in: tokens
 that can write everything, `pull_request_target` workflows that run a
 stranger's code with your secrets, issue titles and branch names pasted into
@@ -92,6 +97,14 @@ inventories the service accounts, tokens and CI credentials across your
 organization and replaces long-lived CI secrets with short-lived OIDC
 credentials.
 [Start a free trial](https://usecorelink.com/create-account?trial=1&utm_source=github&utm_medium=workflow-scan-readme).
+
+## Useful?
+
+If this caught something for you, star the repository so other teams can find it, and [open an issue](https://github.com/Tech-Blend-Consulting/corelink-workflow-scan/issues) with anything it missed or flagged wrongly. Using it in a public repository? Add the badge to your README:
+
+```markdown
+[![Scanned by CoreLink workflow scan](https://img.shields.io/badge/scanned%20by-CoreLink%20workflow%20scan-blue)](https://github.com/marketplace/actions/corelink-workflow-scan)
+```
 
 ## License
 
