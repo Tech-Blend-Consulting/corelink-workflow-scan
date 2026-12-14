@@ -88,6 +88,7 @@ To accept a line on purpose, add a `# corelink-scan:allow` comment to it.
 
 - [CoreLink secret scan](https://github.com/marketplace/actions/corelink-secret-scan): leaked keys in any file a pull request changes.
 - [CoreLink MCP scan](https://github.com/marketplace/actions/corelink-mcp-scan): keys hardcoded in AI agent MCP configs.
+- [CoreLink crypto scan](https://github.com/marketplace/actions/corelink-crypto-scan): weak crypto, plus a post-quantum inventory of RSA and ECC and a CBOM.
 
 ## Beyond one workflow
 
