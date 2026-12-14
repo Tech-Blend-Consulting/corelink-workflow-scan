@@ -8,4 +8,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Tech-Blend-Consulting/corelink-workflow-scan@v1.0.0
+      - uses: Tech-Blend-Consulting/corelink-workflow-scan@6b41fe14ecb442ac56387c19a6514a3f77b7cbf6 # v1.0.0
